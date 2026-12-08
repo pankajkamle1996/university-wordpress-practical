@@ -93,31 +93,41 @@ function ProgramEditor({ postId }) {
         );
     };
 
-    const saveProgram = () => {
-        setSaving(true);
-        setMessage('');
 
-        apiFetch({
+    const saveProgram = async () => {
+    console.log('Save button clicked');
+
+    setSaving(true);
+    setMessage('');
+
+    const data = {
+        meta: {
+            [META_KEYS.year]: year,
+            [META_KEYS.duration]: duration,
+            [META_KEYS.sections]: sections,
+        },
+    };
+
+    console.log('Sending data:', data);
+
+    try {
+        const response = await apiFetch({
             path: `/wp/v2/program/${postId}`,
             method: 'POST',
-            data: {
-                meta: {
-                    [META_KEYS.year]: year,
-                    [META_KEYS.duration]: duration,
-                    [META_KEYS.sections]: sections,
-                },
-            },
-        })
-            .then(() => {
-                setMessage('Program information saved successfully.');
-            })
-            .catch((error) => {
-                setMessage(
-                    error.message || 'Unable to save program information.'
-                );
-            })
-            .finally(() => setSaving(false));
-    };
+            data,
+        });
+
+        console.log('Save response:', response);
+        setMessage('Program information saved successfully.');
+    } catch (error) {
+        console.error('Save error:', error);
+        setMessage(
+            error.message || 'Unable to save program information.'
+        );
+    } finally {
+        setSaving(false);
+    }
+};
 
     if (loading) {
         return <Spinner />;
