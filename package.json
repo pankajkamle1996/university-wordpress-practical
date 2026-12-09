@@ -1,11 +1,10 @@
-
 {
   "name": "university-theme",
   "version": "1.0.0",
   "private": true,
   "description": "Custom University WordPress Theme",
   "scripts": {
-    "build": "wp-scripts build src/admin/programs-editor.js --output-path=build"
+    "build": "wp-scripts build src/admin/programs-editor.js src/programmes-filter.js --experimental-modules --output-path=build"
   },
   "devDependencies": {
     "@wordpress/scripts": "37.3.0"

@@ -12,20 +12,14 @@
 
 <?php wp_body_open(); ?>
 
+<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'university-theme' ); ?></a>
+
 <header class="site-header">
 
     <div class="container header-container">
 
         <div class="site-branding">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-                <?php
-                if ( has_custom_logo() ) {
-                    the_custom_logo();
-                } else {
-                    bloginfo( 'name' );
-                }
-                ?>
-            </a>
+            <?php university_the_logo(); ?>
         </div>
 
         <button
@@ -34,28 +28,48 @@
             aria-expanded="false"
             aria-controls="primary-navigation"
         >
-            <span class="screen-reader-text">Toggle navigation</span>
-            <span class="menu-toggle-icon"></span>
+            <span class="screen-reader-text"><?php esc_html_e( 'Toggle navigation', 'university-theme' ); ?></span>
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
         </button>
 
         <nav
             id="primary-navigation"
             class="primary-navigation"
-            aria-label="Primary navigation"
+            aria-label="<?php esc_attr_e( 'Primary navigation', 'university-theme' ); ?>"
         >
             <?php
             wp_nav_menu(
                 array(
                     'theme_location' => 'primary',
                     'container'      => false,
-                    'fallback_cb'    => false,
+                    'fallback_cb'    => 'university_primary_menu_fallback',
                 )
             );
             ?>
+
+            <button type="button" class="button button-primary header-apply" 
+            
+                    <?php program_track_attr(
+                        'button',
+                        'apply-now',
+                        'programme-overview',
+                        'componentButton'
+                    ); ?> 
+                data-open-lead >
+                <?php esc_html_e( 'Apply Now', 'university-theme' ); ?>
+            </button>
         </nav>
 
     </div>
 
+    <div class="header-uk">
+        <div class="container">
+            <a class="header-uk__link" href="#0">
+                University of Aberdeen UK
+            </a>
+        </div>
+    </div>
+
 </header>
 
-<main class="site-main">
+<main id="content" class="site-main">

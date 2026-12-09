@@ -82,6 +82,19 @@ function university_register_program_type_taxonomy() {
 add_action( 'init', 'university_register_program_type_taxonomy', 5 );
 
 /**
+ * Add custom Program Type routes.
+ */
+function university_program_type_rewrite_rules() {
+
+    add_rewrite_rule(
+        '^programmes/(undergraduate|postgraduate)/?$',
+        'index.php?program-type=$matches[1]',
+        'top'
+    );
+
+}
+add_action( 'init', 'university_program_type_rewrite_rules', 30 );
+/**
  * Create the required Program Type terms.
  */
 function university_create_default_program_types() {
